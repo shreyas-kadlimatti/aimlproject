@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartStudy</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <span class="logo">SmartStudy</span>
+        </div>
+        <div class="nav-right">
+            <a href="#">Home</a>
+            <a href="#planner">Planner</a>
+            <a href="#about">About</a>
+            <button class="nav-btn">Get Started</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Plan Smarter, Study Better</h1>
+            <p>AI-powered study planner that creates your perfect timetable based on priority and performance</p>
+            <button class="primary-btn" onclick="document.getElementById('planner').scrollIntoView({behavior: 'smooth'})">Generate Plan</button>
+        </div>
+    </header>
+
+    <!-- App / Planner Section -->
+    <main id="planner" class="planner-section">
+        <div class="container">
+            <!-- Data Entry Card -->
+            <div class="form-card">
+                <h2>Add Subjects to Your Plan</h2>
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Subject Name</label>
+                        <input type="text" id="subject-name" placeholder="E.g., Mathematics">
+                    </div>
+                    <div class="input-group">
+                        <label>Exam Date</label>
+                        <input type="date" id="exam-date">
+                    </div>
+                    <div class="input-group">
+                        <label>Difficulty</label>
+                        <select id="difficulty">
+                            <option value="Easy">Easy</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Past Score (0-100)</label>
+                        <input type="number" id="past-score" min="0" max="100" value="50">
+                    </div>
+                </div>
+                
+                <div class="input-group full-width mt-4">
+                    <label>Total Study Hours Available per Day</label>
+                    <input type="number" id="study-hours" value="4">
+                </div>
+
+                <div class="actions">
+                    <button class="secondary-btn" id="add-subject-btn">+ Add Subject</button>
+                    <button class="primary-btn" id="generate-btn">Generate Plan</button>
+                </div>
+
+                <!-- Display list of Added Subjects dynamically -->
+                <ul id="subjects-list" class="subjects-list"></ul>
+            </div>
+
+            <!-- Output Display Card -->
+            <div id="output-section" class="output-card hidden">
+                <h2>Your Study Timetable</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Priority Metric</th>
+                                <th>Allocated Hours</th>
+                                <th>Predicted Focus Area</th>
+                                <th>Completed</th>
+                            </tr>
+                        </thead>
+                        <tbody id="timetable-body">
+                            <!-- Rows injected by javascript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
